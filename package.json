@@ -1,0 +1,44 @@
+{
+  "name": "management-tool-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for management-tool — issues, projects, cycles, comments via AI tools.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "management-tool-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "ai-tools",
+    "issue-tracker",
+    "project-management"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Nadan444x/management-tool-mcp.git"
+  },
+  "homepage": "https://github.com/Nadan444x/management-tool-mcp",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.6.0"
+  }
+}
