@@ -1,6 +1,6 @@
-# management-tool-mcp
+# marga-mcp
 
-An MCP server that exposes [management-tool](https://github.com/Nadan444x/management-tool) as AI tools.
+An MCP server that exposes [Marga](https://github.com/Nadan444x/marga) (issue tracker) as AI tools.
 
 Plug it into Claude Code, Claude Desktop, Cursor, or any other MCP host. Then say things like:
 
@@ -30,11 +30,11 @@ Plug it into Claude Code, Claude Desktop, Cursor, or any other MCP host. Then sa
 
 ## Setup
 
-### 1. Run management-tool locally
+### 1. Run Marga locally
 
 ```bash
-git clone https://github.com/Nadan444x/management-tool.git
-cd management-tool
+git clone https://github.com/Nadan444x/marga.git
+cd marga
 cp .env.example .env  # set MONGO_ROOT_PASSWORD inside
 docker compose up -d  # starts MongoDB on port 27018
 npm install
@@ -46,13 +46,13 @@ Sign up at http://localhost:3000, create a workspace, then go to **Settings → 
 ### 2. Install the MCP server
 
 ```bash
-npm install -g management-tool-mcp
+npm install -g marga-mcp
 ```
 
 Or use it without installing via `npx`:
 
 ```bash
-npx management-tool-mcp
+npx marga-mcp
 ```
 
 ### 3. Add it to your MCP host config
@@ -62,9 +62,9 @@ npx management-tool-mcp
 ```json
 {
   "mcpServers": {
-    "management-tool": {
+    "marga": {
       "command": "npx",
-      "args": ["-y", "management-tool-mcp"],
+      "args": ["-y", "marga-mcp"],
       "env": {
         "MGMT_API_URL": "http://localhost:3000",
         "MGMT_API_TOKEN": "mgt_paste_your_token_here"
@@ -79,9 +79,9 @@ npx management-tool-mcp
 ```json
 {
   "mcpServers": {
-    "management-tool": {
+    "marga": {
       "command": "npx",
-      "args": ["-y", "management-tool-mcp"],
+      "args": ["-y", "marga-mcp"],
       "env": {
         "MGMT_API_URL": "http://localhost:3000",
         "MGMT_API_TOKEN": "mgt_paste_your_token_here"
@@ -98,7 +98,7 @@ Restart your MCP host. The tools should appear automatically.
 | Var | Required | Default | What |
 |-----|----------|---------|------|
 | `MGMT_API_TOKEN` | yes | — | Personal access token from Settings → API tokens |
-| `MGMT_API_URL` | no | `http://localhost:3000` | Base URL of your running management-tool instance |
+| `MGMT_API_URL` | no | `http://localhost:3000` | Base URL of your running Marga instance |
 
 ## Security notes
 

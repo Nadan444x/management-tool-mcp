@@ -1,5 +1,5 @@
 /**
- * Thin HTTP client for the management-tool API.
+ * Thin HTTP client for the Marga API.
  *
  * All methods automatically attach the bearer token from MGMT_API_TOKEN.
  * Errors throw — the MCP server's tool wrappers catch and translate to MCP-friendly error responses.
@@ -11,7 +11,7 @@ const apiToken  = process.env.MGMT_API_TOKEN ?? ''
 if (!apiToken) {
   // Don't throw here — let the first tool call fail with a clear message,
   // so the user can still see the MCP server start up.
-  console.error('[management-tool-mcp] WARN: MGMT_API_TOKEN is not set. Tool calls will fail until configured.')
+  console.error('[marga-mcp] WARN: MGMT_API_TOKEN is not set. Tool calls will fail until configured.')
 }
 
 interface FetchOptions {

@@ -1,11 +1,11 @@
 {
-  "name": "management-tool-mcp",
+  "name": "marga-mcp",
   "version": "0.1.0",
-  "description": "MCP server for management-tool — issues, projects, cycles, comments via AI tools.",
+  "description": "MCP server for Marga — issue tracker, projects, cycles, comments via AI tools.",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "management-tool-mcp": "dist/index.js"
+    "marga-mcp": "dist/index.js"
   },
   "files": [
     "dist",
@@ -26,13 +26,14 @@
     "claude",
     "ai-tools",
     "issue-tracker",
-    "project-management"
+    "project-management",
+    "marga"
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/Nadan444x/management-tool-mcp.git"
+    "url": "https://github.com/Nadan444x/marga-mcp.git"
   },
-  "homepage": "https://github.com/Nadan444x/management-tool-mcp",
+  "homepage": "https://github.com/Nadan444x/marga-mcp",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.4",
     "zod": "^3.23.8"

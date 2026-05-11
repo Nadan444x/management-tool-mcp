@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * management-tool-mcp — MCP server exposing the management-tool API as tools.
+ * marga-mcp — MCP server exposing the Marga (issue tracker) API as AI tools.
  *
  * Run via stdio. Connects to your local management-tool app using a bearer token.
  *
@@ -22,7 +22,7 @@ import { api, ApiError } from './api-client.js'
 // ── Tool schemas ────────────────────────────────────────────────────────
 // Defined with zod for runtime validation + auto-derived JSON Schema for the LLM.
 
-const StatusEnum   = z.enum(['backlog', 'todo', 'progress', 'review', 'done'])
+const StatusEnum   = z.enum(['backlog', 'todo', 'progress', 'review', 'done', 'canceled'])
 const PriorityEnum = z.enum(['urgent', 'high', 'medium', 'low'])
 const LabelEnum    = z.enum(['bug', 'feat', 'design', 'chore', 'docs'])
 
@@ -63,7 +63,7 @@ const TOOLS = [
   },
   {
     name: 'create_issue',
-    description: 'Create a new issue inside a project. `projectId` is required. The assignee defaults to the token owner.',
+    description: 'Create a new issue inside a project. `projectId` is required. Issue is unassigned unless `assigneeId` is provided.',
     schema: z.object({
       title:       z.string().min(1),
       projectId:   z.string().describe('MongoDB ObjectId of the project.'),
@@ -71,7 +71,7 @@ const TOOLS = [
       status:      StatusEnum.optional().describe('Defaults to "backlog".'),
       priority:    PriorityEnum.optional().describe('Defaults to "medium".'),
       label:       LabelEnum.optional().describe('Defaults to "feat".'),
-      assigneeId:  z.string().optional().describe('MongoDB ObjectId of the assignee user. Defaults to the token owner.'),
+      assigneeId:  z.string().optional().describe('MongoDB ObjectId of the assignee user. Omit for unassigned.'),
       dueDate:     z.string().optional().describe('Free-form date string, e.g. "May 15" or "2026-05-15".'),
       points:      z.number().int().optional().describe('Story points (default: 1).'),
     }),
@@ -162,7 +162,7 @@ const TOOLS = [
 
 async function main() {
   const server = new Server(
-    { name: 'management-tool-mcp', version: '0.1.0' },
+    { name: 'marga-mcp', version: '0.1.0' },
     { capabilities: { tools: {} } }
   )
 
@@ -216,7 +216,7 @@ async function main() {
 }
 
 main().catch(err => {
-  console.error('[management-tool-mcp] fatal error:', err)
+  console.error('[marga-mcp] fatal error:', err)
   process.exit(1)
 })
 
